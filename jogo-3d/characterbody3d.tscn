@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://citv7dx3fciow"]
+
+[ext_resource type="Script" uid="uid://b1pl0lpkxps4x" path="res://character_body_3d.gd" id="1_lyvo3"]
+[ext_resource type="PackedScene" uid="uid://bqyou434nheaq" path="res://tiro.tscn" id="2_6bw4o"]
+[ext_resource type="AudioStream" uid="uid://bvjl3ceo877m3" path="res://action_jump.mp3" id="3_4cgqw"]
+[ext_resource type="AudioStream" uid="uid://dq5eaq3jysiy8" path="res://skarner/lego-yoda-death-sound-effect.mp3" id="4_2av6e"]
+[ext_resource type="AudioStream" uid="uid://c38ktge8rrr12" path="res://skarner/Skarner_Original_BasicAttack_3.ogg" id="5_cycat"]
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_lyvo3"]
+albedo_color = Color(0.38625076, 0.38625088, 0.3862508, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_kf44u"]
+material = SubResource("ORMMaterial3D_lyvo3")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qturf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lyvo3"]
+albedo_color = Color(0.5899028, 0.5899029, 0.5899029, 1)
+metallic = 1.0
+metallic_specular = 1.0
+emission_enabled = true
+emission = Color(0.25565878, 0.25565878, 0.25565878, 1)
+emission_energy_multiplier = 0.65
+emission_on_uv2 = true
+grow_amount = -0.22
+proximity_fade_distance = 2.7
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qturf"]
+material = SubResource("StandardMaterial3D_lyvo3")
+height = 3.9
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kf44u"]
+height = 4.1879883
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=207345683]
+collision_layer = 5
+collision_mask = 5
+script = ExtResource("1_lyvo3")
+tiro = ExtResource("2_6bw4o")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=697007750]
+mesh = SubResource("CapsuleMesh_kf44u")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=466851942]
+shape = SubResource("CapsuleShape3D_qturf")
+
+[node name="CameraPivo" type="Node3D" parent="." unique_id=1422868764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.005, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivo" unique_id=586385339]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 0, 0)
+spring_length = 5.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivo/SpringArm3D" unique_id=485266288]
+transform = Transform3D(1, 0, 0, 0, 0.9396927, 0.34202015, 0, -0.34202015, 0.9396927, 0, 3, 6)
+current = true
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1013403630]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Area3D" unique_id=113815104]
+transform = Transform3D(-1.4424758e-08, -0.33, 0, 0.33, -1.4424758e-08, 0, 0, 0, 0.33, 0.965, 0.155, 0)
+mesh = SubResource("CapsuleMesh_qturf")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D" unique_id=172342061]
+transform = Transform3D(-1.4424758e-08, -0.33, 0, 0.33, -1.4424758e-08, 0, 0, 0, 0.33, 0.91947997, 0.15499999, 0)
+shape = SubResource("CapsuleShape3D_kf44u")
+
+[node name="pulo" type="AudioStreamPlayer" parent="." unique_id=1934307447]
+stream = ExtResource("3_4cgqw")
+
+[node name="morte" type="AudioStreamPlayer" parent="." unique_id=1364048543]
+stream = ExtResource("4_2av6e")
+
+[node name="golpe certo" type="AudioStreamPlayer" parent="." unique_id=350236022]
+stream = ExtResource("5_cycat")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

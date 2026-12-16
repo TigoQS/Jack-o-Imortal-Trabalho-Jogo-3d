@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://b8bas2q1tliop"]
+
+[ext_resource type="PackedScene" uid="uid://b20pialiprx8y" path="res://cenario.tscn" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://sdr8h242qcrj" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://citv7dx3fciow" path="res://characterbody3d.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://culdxuylv7sb5" path="res://jack_o_imortal.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://dvv1ydl7croja" path="res://respawn.tscn" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://htapdrgk4kbk" path="res://respawn.gd" id="6_7mycd"]
+[ext_resource type="AudioStream" uid="uid://bmp5pvy30x8he" path="res://skarner/subway-surfers-coin-collect.mp3" id="7_272bh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kf44u"]
+size = Vector3(1.7407422, 1.75, 5.9326468)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qturf"]
+size = Vector3(0.01, 12.19, 17.755)
+
+[node name="Main" type="Node3D" unique_id=1937521749]
+script = ExtResource("1_h2yge")
+
+[node name="CharacterBody3D" parent="." unique_id=207345683 instance=ExtResource("2_h2yge")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -72.56874, 1, 0)
+
+[node name="cenario" parent="." unique_id=1305289586 instance=ExtResource("1_0xm2m")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=493816953]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=982536303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.060719, 2.0464196, -0.15185595)
+shape = SubResource("BoxShape3D_kf44u")
+debug_color = Color(0.8875904, 0, 0.19839498, 1)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D" unique_id=1763632840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.014992, 2.0464196, 0.04818654)
+shape = SubResource("BoxShape3D_kf44u")
+debug_color = Color(0.8875904, 0, 0.19839498, 1)
+
+[node name="Area3D2" type="Area3D" parent="." unique_id=312152055]
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Area3D2" unique_id=529524205]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 27.06771, 6.457, -4.371139e-06)
+shape = SubResource("BoxShape3D_qturf")
+
+[node name="jack o imortal" parent="." unique_id=1202405172 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(-2.0937755e-07, 0, -4.79, 0, 4.79, 0, 4.79, 0, -2.0937755e-07, 9.415, 0.44, 0)
+
+[node name="respawn" parent="." unique_id=1672322402 instance=ExtResource("5_lquwl")]
+transform = Transform3D(3.015, 0, 0, 0, 3.015, 0, 0, 0, 3.015, -50.0732, 2.863054, -5.812287)
+script = ExtResource("6_7mycd")
+
+[node name="respawn2" parent="." unique_id=773268082 instance=ExtResource("5_lquwl")]
+transform = Transform3D(3.015, 0, 0, 0, 3.015, 0, 0, 0, 3.015, 50.073, 2.863, -5.812)
+script = ExtResource("6_7mycd")
+
+[node name="checkpointaudio" type="AudioStreamPlayer" parent="." unique_id=1108141648]
+stream = ExtResource("7_272bh")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
+[connection signal="body_entered" from="Area3D2" to="." method="_on_area_3d_2_body_entered"]
+[connection signal="body_entered" from="respawn" to="." method="_on_respawn_body_entered"]
+[connection signal="body_exited" from="respawn" to="." method="_on_respawn_body_exited"]

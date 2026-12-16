@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bqyou434nheaq"]
+
+[ext_resource type="Script" uid="uid://drj2d2v2e23f7" path="res://tiro.gd" id="1_rivwi"]
+[ext_resource type="AudioStream" uid="uid://c38ktge8rrr12" path="res://skarner/Skarner_Original_BasicAttack_3.ogg" id="2_gp2hl"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qturf"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_kf44u"]
+
+[node name="tiro" type="RigidBody3D" unique_id=1407912038]
+collision_layer = 5
+collision_mask = 5
+script = ExtResource("1_rivwi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2126269714]
+shape = SubResource("SphereShape3D_qturf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=566328893]
+mesh = SubResource("SphereMesh_kf44u")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=15198810]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1376891103]
+transform = Transform3D(0.345, 0, 0, 0, 0.345, 0, 0, 0, 0.345, 0, 0, 0)
+shape = SubResource("SphereShape3D_qturf")
+
+[node name="tiro certo" type="AudioStreamPlayer" parent="." unique_id=366409606]
+stream = ExtResource("2_gp2hl")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

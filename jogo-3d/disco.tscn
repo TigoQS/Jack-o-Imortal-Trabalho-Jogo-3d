@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dq3e70p5ked4f"]
+
+[ext_resource type="Script" uid="uid://d3rv37up1e88n" path="res://disco.gd" id="1_fygv6"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_jraji"]
+inner_radius = 0.371
+outer_radius = 0.608
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qturf"]
+height = 0.22
+
+[node name="disco" type="Area3D" unique_id=1549082223]
+collision_layer = 5
+script = ExtResource("1_fygv6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1470560590]
+mesh = SubResource("TorusMesh_jraji")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=864952860]
+shape = SubResource("CylinderShape3D_qturf")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

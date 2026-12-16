@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dvv1ydl7croja"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kf44u"]
+emission_enabled = true
+emission = Color(1, 1, 0, 1)
+emission_energy_multiplier = 2.71
+backlight = Color(0.8484161, 0.8484157, 3.85046e-07, 1)
+refraction_enabled = true
+refraction_scale = 1.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_cex5y"]
+material = SubResource("StandardMaterial3D_kf44u")
+radial_segments = 6
+rings = 2
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_q0ytm"]
+radius = 1.241
+
+[node name="respawn" type="Area3D" unique_id=1672322402]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=795993838]
+mesh = SubResource("SphereMesh_cex5y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=927054272]
+transform = Transform3D(1, 0, 0, 0, 0.9991908, 0.040221144, 0, -0.040221144, 0.9991908, 0, 0, -0.022641003)
+shape = SubResource("SphereShape3D_q0ytm")
